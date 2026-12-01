@@ -18,7 +18,7 @@ export const site = {
    * Calendly (ar kitos registracijos sistemos) nuoroda, pvz. "https://calendly.com/jusu-vardas/pamoka".
    * Tuščia = registracijos puslapyje rodomas aiškiai pažymėtas pavyzdys ir užklausos forma.
    */
-  calendlyUrl: "",
+  calendlyUrl: "https://calendly.com/mathspacelt/30min",
  photoUrl: "/portretas.jpg",
   formEndpoint: "",
 };

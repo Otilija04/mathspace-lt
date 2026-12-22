@@ -1,123 +1,125 @@
-# MathSpace LT: group registration and private owner administration
+# MathSpace LT implementation plan
 
-## Scope and approval boundaries
+## Scope and permissions
 
-Extend the existing website, not rebuild it. Preserve its cream/navy/lavender design, portrait, logo, individual lessons and non-Excel individual prices. All visitor and owner-facing text, errors and emails will be Lithuanian. No online payments.
+Extend the existing website. Preserve its design, portrait, logo, individual lessons and non-Excel individual prices. All visitor/owner UI, errors and emails will be Lithuanian. No online payments.
 
-This is a plan only. No application changes, provisioning, deployment, DNS changes, paid services or real student records are authorized. Plan approval allows implementation work, not production release or spending. Database provisioning needs a separate explicit approval, even if the workspace normally allows Cloud automatically.
+Plan only: no application changes, deployment, DNS changes, provisioning, paid services or real students. Implementation approval is not permission to release or spend. Request separate explicit approval before enabling even a free-tier database; use an isolated test backend.
 
-## Verified current state
+## Verified existing state
 
-- The checked project uses React 19, TanStack Start/Router, Vite and Nitro 3 beta. `src/server.ts` wraps the SSR server; the Vite helper defaults to Cloudflare but supports an external Nitro preset. This is not currently a static-only frontend export.
-- `https://mathspace.lt/` and `/registracija` returned HTTP 200 with Hostinger/hPanel headers. The public registration HTML contains the configured Calendly embed. Locally, `/kontaktai` has a validated inquiry form and `site.formEndpoint` is empty, so it opens an email draft rather than delivering automatically.
-- Local configuration currently says `info@mathspace.lt`; earlier approved content says `mathspacelt@gmail.com`. Preserve the current address until the owner resolves this discrepancy; do not silently replace it.
-- The project facts report no backend connected, and the checked code has no Cloud client, database integration or admin functionality. This establishes that this Lovable project has no connected database, not that an independently configured Hostinger database is disabled.
-- The owner identifies GitHub `Otilija04/mathspace-lt`. No GitHub/Hostinger connector is available here, so the deployed commit, synced branch, hPanel runtime/settings and any external database cannot be independently confirmed. Obtain screenshots of deployment settings and latest successful deployment, without secrets, before changing the hosting target.
+- The checked project uses React 19, TanStack Start/Router, Vite and Nitro 3 beta. `src/server.ts` handles SSR. The Vite helper defaults to Cloudflare but accepts an external Nitro preset. This is not a static-only export.
+- `https://mathspace.lt/` and `/registracija` returned HTTP 200 with Hostinger/hPanel headers. The production registration HTML contains the Calendly embed also configured locally.
+- `/kontaktai` has a validated inquiry form. `site.formEndpoint` is empty, so submission opens an email draft, not automatic delivery.
+- Local email is `info@mathspace.lt`; earlier approved content specifies `mathspacelt@gmail.com`. Resolve this discrepancy before changing contact details.
+- Project facts say no backend connected; inspected code has no database client/integration or admin functionality. This confirms no connected database in this Lovable project, not the absence of an independently configured Hostinger database.
+- Owner reports GitHub `Otilija04/mathspace-lt`. No GitHub/Hostinger connector is available here. Deployed commit, watched branch, hPanel runtime/settings and external database status cannot be independently confirmed. Obtain screenshots without secrets before hosting changes.
 
-## Recommended backend and external-hosting architecture
+## Recommended backend and external hosting
 
-Use Lovable Cloud for managed PostgreSQL and owner authentication, with the existing TanStack Start application running on Hostinger Node.js. This avoids maintaining a database server on Hostinger and preserves server rendering and current routes.
+Use Lovable Cloud managed PostgreSQL and owner authentication with the existing TanStack application on Hostinger Node.js. Avoid maintaining a database server or rebuilding the frontend.
 
 ```text
-Visitor / owner browser → mathspace.lt on Hostinger
-                       → TanStack server validation and authorization
-                       → Lovable Cloud transactional database functions
-Owner sign-in          → Cloud Auth → verified owner role on every admin request
+Browser → mathspace.lt / Hostinger TanStack server
+        → server validation and authorization
+        → Lovable Cloud transactional database functions
+Owner → Cloud Auth → verified owner role on every admin operation
 ```
 
-Hostinger serves assets, pages and application server calls. Cloud stores groups, schedules, reservations and owner identity; moving the website to Hostinger does not move or disable Cloud. GitHub carries code, not database contents or secrets. Cloud migrations affect its database immediately and therefore use a separate approved test backend before any production connection.
+Hostinger serves assets, SSR pages and application server calls. Cloud stores schedules, registrations and owner identity. External hosting does not move the Cloud database; GitHub carries code, not records or secrets. Migrations change the connected database immediately, so development must not use production data.
 
-The server uses server-only configuration for protected booking requests; admin operations forward a verified owner session and remain subject to database authorization. Only the Cloud endpoint and publishable key can appear in browser code. Do not assume a Cloud service-role key or database password is available: neither is supplied by Lovable Cloud. Verify the supported external configuration after approved enablement, before implementing dependent calls.
+Public booking requests use server-only signing configuration; owner operations use verified session credentials and database authorization. Only endpoint/publishable configuration may reach browser code. Lovable Cloud does not provide a service-role key or database password: do not design around exporting either. Verify supported external credentials after approved enablement before dependent implementation.
 
-A genuinely static Hostinger export cannot execute TanStack server functions. Although a static frontend can use a hosted backend, it would require a separately hosted API for protected submissions, spam checks and admin operations. Do not remove SSR or introduce that second deployment unless hPanel verification proves Node hosting is unavailable and the owner approves the alternative.
+A static-only Hostinger site cannot execute TanStack server functions. It could use a hosted backend, but would also need a separately hosted protected API. Keep the existing Node/SSR architecture; propose that alternative only if hPanel proves Node unavailable and owner approves another runtime.
 
 ### Costs and limits
 
-- Existing Hostinger subscription remains separate; its current price, Node entitlement and resource quotas have not been verified. No upgrade is authorized.
-- Lovable Cloud is usage-based, not an indefinitely free database. Current documentation lists a temporary 20-credit monthly Cloud allowance for Free/Pro/Business workspaces. Database size, activity and transfer consume credits; allowance exhaustion can eventually pause the backend. Enterprise arrangements differ.
-- Select the smallest appropriate instance and review its displayed monthly estimate, storage/connection limits and workspace spending controls before provisioning. No reliable euro/month estimate or account-specific capacity can be given from the available evidence.
-- No paid email provider, SMS, storage uploads or payment integration in the initial release. Owner contacts students manually; any automatic email service is a separately approved addition.
+- Existing Hostinger subscription is separate. Its price, Node entitlement and resource quotas remain unverified; no upgrade is authorized.
+- Current Cloud documentation lists a temporary 20-credit monthly Cloud allowance for Free/Pro/Business workspaces, not indefinite free hosting. Instance size, activity and transfer consume credits; exhausted funding can eventually pause the backend. Enterprise arrangements differ.
+- Before provisioning, review the smallest suitable instance's displayed monthly estimate, storage/connection limits and available spending controls. No account-specific euro estimate or numeric database capacity is verified here.
+- No paid email/SMS/payment service. Owner initially contacts students manually. Automatic email is a separate approved addition.
 
-Sources: [Lovable Cloud](https://docs.lovable.dev/features/cloud), [self-hosting](https://docs.lovable.dev/tips-tricks/deployment-hosting-ownership), [Hostinger Nitro](https://docs.hostinger.com/node.js/overview-1/nitro), [Hostinger build settings](https://docs.hostinger.com/node.js/build-settings), [Git deployments](https://docs.hostinger.com/node.js/git-deployments).
+Sources: [Cloud](https://docs.lovable.dev/features/cloud), [self-hosting](https://docs.lovable.dev/tips-tricks/deployment-hosting-ownership), [Hostinger Nitro](https://docs.hostinger.com/node.js/overview-1/nitro), [build settings](https://docs.hostinger.com/node.js/build-settings), [Git deployments](https://docs.hostinger.com/node.js/git-deployments).
 
-## Implementation order
+## Build order
 
-### 1. Hosting and owner setup gate
+### 1. Approval and hosting gate
 
-Confirm the screenshots, repository/branch and automatic-deployment behavior first. Work on an isolated development branch not watched by production; no push to an auto-deploying branch.
+Confirm deployment screenshots, repository/branch and automatic-deploy behavior. Work on an isolated development branch not watched by production; no push to an auto-deploying branch.
 
-Ask separately for approval to enable a test Cloud backend, select its data region and accept its displayed costs/limits. Do not provision while approval is pending. Before authentication implementation ask whether owner profile information is needed; default proposal is authentication plus an owner-role record, without a profile table or student accounts.
+Ask separately to enable a test Cloud backend, select region and approve displayed costs/limits. Before authentication implementation ask whether owner profile data is needed; propose authentication plus owner-role record, without profiles or student accounts.
 
-### 2. Public content updates
+### 2. Public content
 
-- Home primary button: „Registracija“ → `/registracija`; secondary: „Peržiūrėti programą“ → `/programa`.
-- In `Layout.tsx`, make the existing „Registracija“ entry the highlighted action and remove „Teirautis“. Include it once on desktop and once in the opened mobile menu, preserving the existing navigation order.
-- Remove Excel from service data, curriculum, inquiry choices, FAQ prices, footer, home text/board, lesson requirements and relevant titles/descriptions. Remove the obsolete „Šešios kryptys“ claim and Excel-specific tests/config. Preserve the five other individual service prices: 25–32, 32–35, 32–35, 32–35 and 30–35 €/val.
-- Add three mathematics group offers: „PUPP 10 kl.“, „VBE 11 kl.“, „VBE 12 kl.“. Each displays „14 € mokiniui už pamoką“ and „Grupėje 3–5 mokiniai“. Do not infer duration, dates or availability from offer cards.
-- Keep individual prices in `src/config/site.ts`; store editable group prices in Cloud, with an initial default of 14. Price changes affect new registrations; retain the quoted price on existing ones.
+- Home primary „Registracija“ → `/registracija`; secondary „Peržiūrėti programą“ → `/programa`.
+- In `Layout.tsx`, highlight the existing „Registracija“ and remove „Teirautis“. Exactly one registration entry in each desktop/mobile menu; preserve existing order.
+- Remove Excel from service data, curriculum, inquiry choices, FAQ prices, footer, home text/board, lesson requirements and metadata. Replace „Šešios kryptys“ appropriately; remove obsolete Excel config/tests.
+- Preserve five individual prices: school mathematics/physics 25–32 €/val.; algebra, analysis and statistics each 32–35 €/val.; statistical-analysis consultations 30–35 €/val.
+- Add „PUPP 10 kl.“, „VBE 11 kl.“, „VBE 12 kl.“ mathematics group offers: „14 € mokiniui už pamoką“, „Grupėje 3–5 mokiniai“. No invented duration/dates/counts.
+- Individual prices remain in `src/config/site.ts`. Editable group prices live in Cloud, default 14; retain the quoted price for existing registrations when future prices change.
 
-### 3. Database and transaction rules
+### 3. Schema and transactional rules
 
-Create only necessary tables: groups, scheduled lesson occurrences, private registrations, owner roles, and a minimal private audit/rate-limit store. Keep reservation/waitlist/offer states in registrations rather than duplicate student tables.
+Necessary tables only: groups, dated lesson occurrences, private registrations, owner roles, minimal audit/rate-limit records. Store waitlist and offer states on registrations.
 
-Groups contain offer type, owner-set price, lifecycle and optional recurring schedule. Occurrences contain actual start/end timestamps. Store timestamps in UTC and create/display them in Europe/Vilnius, including daylight-saving validation. Require owner-supplied end time or duration before publishing; invent neither. Generate finite dated occurrences from a recurrence, with exceptions, or enter cohort dates manually.
+Groups contain offer type, owner-set price and lifecycle. Occurrences have actual start/end timestamps, stored UTC and entered/displayed Europe/Vilnius with DST validation. Require owner-supplied end time/duration before publication. Generate finite dated occurrences from recurrence with exceptions, or enter cohort dates manually.
 
-Proposed default: one registration reserves membership across a cohort's published dates, with the price charged per lesson. Confirm this against single-date booking before implementation. Minimum three refers to the relevant group's confirmed membership; maximum five applies to every occurrence.
+Proposed booking unit: one registration reserves cohort membership across its published dates, charged per lesson. Confirm versus single-date booking before implementation. Maximum five applies to every occurrence; minimum three refers to the group's confirmed membership.
 
-Use database functions as the exclusive write path, not client-side counts:
+Exclusive database write functions must:
 
-- Lock the relevant group/occurrences and serialize teacher-calendar changes in a consistent order. Validate capacity and all affected occurrences before committing.
-- Unique active registration per group and normalized student identity/contact, plus unique submission idempotency key. Permit siblings sharing a guardian email; deduplication must not treat email alone as a student.
-- Exclude overlapping active teacher occurrences, using start/end intervals; adjacent lessons may meet at their boundaries. Record individual lesson busy periods privately so group scheduling cannot overlap them. Availability is only as complete as the owner's calendar entries; Calendly is not automatically synchronized.
-- Count pending seat reservations, confirmed registrations and unexpired offered seats toward the maximum of five. Waiting-list entries do not consume seats.
-- Group starts „Renkama grupė“. Owner may mark it active/confirmed only when at least three students are confirmed. If cancellations bring it below three, revert its eligibility/status and flag owner follow-up; never silently cancel the remaining students.
-- Cancellation and offer expiry release capacity transactionally. Repeated requests/cancellations are idempotent. Expiry is checked using database time on every relevant read/write, not dependent on a browser being open.
-- Schedule edits with existing registrations require an explicit conflict check and owner confirmation; retain an audit record and identify affected students for manual notification.
+- Lock groups/occurrences in consistent order and serialize teacher-calendar changes. Recheck all affected capacity and schedule conflicts before committing.
+- Enforce unique active group/student identity and submission idempotency keys. Normalize contact/student identity, but allow siblings sharing guardian email: email alone cannot identify a student.
+- Reject overlapping active teacher occurrences using start/end intervals; allow adjacent lessons. Include private individual-lesson busy blocks. Calendly is not automatically synchronized; conflict protection depends on complete owner calendar entries.
+- Count pending reservations, confirmed registrations and unexpired offered seats toward five; waitlist consumes no seat.
+- Keep „Renkama grupė“ until owner confirms at least three students. Allow active/confirmed group only at three or more. Falling below three reverts eligibility/status and flags owner follow-up, without silently cancelling other students.
+- Release seats atomically on cancellation/expiry. Repeated actions are idempotent. Use database time and expiry checks on reads/writes, not an open browser or mandatory paid cron.
+- Require explicit conflict check/acknowledgement for schedule edits affecting registrations, with audit and affected-contact list for manual notification.
 
-### 4. Public registration and privacy
+### 4. Registration and privacy
 
-Keep `/registracija` and offer „Individuali pamoka“ / „Grupinė pamoka“. Preserve the individual inquiry flow; keep Calendly only as a clearly separate individual option if the owner wants it retained. Existing mailto fallback must continue to disclose that the visitor sends the draft themselves.
+`/registracija` offers „Individuali pamoka“ / „Grupinė pamoka“. Preserve individual inquiry; retain Calendly only as a separate individual option if owner confirms. Existing email-draft fallback must clearly disclose that the visitor sends it themselves.
 
-For groups, show only owner-published schedules, Lithuanian dates, Europe/Vilnius timezone and fresh remaining-seat totals. Read on page load, refresh periodically while visible and after a submission; the final database transaction always decides capacity. On a connectivity failure show „Nepavyko patikrinti vietų“, not a zero count or success. When no schedule exists, say it is not announced; do not display sample availability.
+Groups show only published actual dates/times, timezone, price and fresh capacity. Refresh on load, periodically while visible, and after submissions; the final transaction decides capacity. Failed availability reads say „Nepavyko patikrinti vietų“, not zero or success. No published schedule means a truthful unannounced-schedule message, not sample slots.
 
-Collect student first name, class, selected group and one contact email; optional phone and short note. For minors request a parent/guardian contact instead of unnecessary student contact details. Do not collect birth dates, school names or sensitive information. Explain that pending registration is not an active group or guaranteed lesson.
+Collect student first name, class, selected group and one contact email; phone/note optional. For minors request parent/guardian contact instead of unnecessary student contact details. No birth dates, school names or sensitive fields. Explain pending registration is not an active group or guaranteed lesson.
 
-Show a privacy notice explaining purpose, controller/contact, access, retention and deletion request process. Record notice version and acknowledgement; any guardian declaration must be explicit. Do not describe a privacy acknowledgement as blanket GDPR consent. No marketing checkbox or consent is needed for this scope. Owner must approve retention and lawful-basis wording before real data is accepted.
+Full groups show „Prisijungti prie laukiančiųjų sąrašo“. Public output contains only schedules, prices, capacity and own-submission outcome—never student names/emails/waitlist entries.
 
-Full groups offer „Prisijungti prie laukiančiųjų sąrašo“. Public responses contain only schedules, price, capacity and the visitor's submission outcome—never student names, emails or waitlist membership.
+Privacy notice specifies controller/contact, purpose, access, retention and deletion requests. Record notice version/acknowledgement and explicit guardian declaration where applicable; do not call acknowledgement blanket GDPR consent. No marketing collection. Owner approves retention and lawful-basis wording before real data.
 
-### 5. Private `/admin` and deliberate waitlist flow
+### 5. Owner-only `/admin`
 
-Provide Lithuanian owner sign-in, recovery and sign-out. Manually provision the owner identity and assign its role through a trusted administrative step. No public signup or editable admin role. Protect `/admin`, every server action and database function; hiding a page is not authorization.
+Lithuanian sign-in, recovery and sign-out. Manually provision owner identity and trusted role; no public signup/self-assigned admin. Protect the page, every server action and database function.
 
-Owner can create/edit/publish/close groups, enter recurring or dated schedules, block individual times, view private registrations, confirm/cancel students, release seats and manage waiting lists.
+Owner creates/edits/publishes/closes groups, enters recurrence/cohort dates, blocks individual times, views private registrations, confirms/cancels students and manages waiting lists.
 
-A released seat is not automatically assigned. Owner deliberately selects a waiting-list entry and creates a time-limited offer, temporarily holding one seat. Owner contacts the guardian/student manually and explicitly records acceptance or decline. Confirmation, cancellation and expiry recheck capacity and conflicts in one transaction. Expired offers cannot be confirmed; extending or reoffering is deliberate. Owner chooses the offer expiry rather than an invented deadline.
+Released seats are not auto-assigned. Owner deliberately selects a waiting-list entry and makes a time-limited offer holding one seat, contacts the family manually, then records acceptance/decline. Every transition rechecks capacity/conflicts transactionally. Expired offers cannot be confirmed; extending/reoffering is deliberate. Owner chooses expiry, not an invented deadline.
 
-### 6. Security and abuse protection
+### 6. Security and spam
 
-Enable RLS deny-by-default on all private tables; anonymous callers have no raw registration-table access. Public schedule reads return a dedicated safe projection. Owner writes require the trusted role, not user-editable metadata. Harden database-function privileges and search paths.
+RLS deny-by-default for private tables; anonymous callers have no raw registration access. Public schedules use a safe projection. Owner privileges come from trusted role records, never editable user metadata. Harden function privileges/search paths.
 
-Public booking writes require a server-signed, short-lived request envelope checked in the database, preventing callers from bypassing server checks via a publishable key. Store signing material privately in Cloud and server environment settings, never in source or client bundles. Keep the signing key custom—not a presumed Cloud service-role key.
+Booking writes require a short-lived server-signed envelope verified by the database, preventing direct API bypass of server checks. Custom signing material stays in private Cloud configuration and Hostinger server settings, never client/source; this is not a Cloud service-role key.
 
-Validate allowed group/status transitions, string lengths, date ranges and owner prices server-side and in the database. Add persistent rate limits, payload limits, honeypot and replay protection; submission logs exclude contact payloads. Reject forged admin sessions, invalid signatures and repeated abusive submissions. Booking availability never comes from localStorage. Add a challenge only if abuse requires it and its provider/setup receives separate approval.
+Validate allowed IDs/transitions, lengths, dates and prices server-side and in DB. Add persistent rate limits, payload limits, honeypot and replay protection; logs exclude contact payloads. Reject forged admin tokens and signatures. No localStorage availability. Add a challenge only if necessary, with separate provider/setup approval.
 
-## Test strategy and acceptance
+## Tests and acceptance
 
-- Database integration tests with independent concurrent clients: six simultaneous distinct submissions to an empty group produce exactly five seat reservations and one waitlist/full outcome; never six. Repeat races for confirmation, cancellation, expired offers and overlapping schedule creation.
-- Rules: below three cannot activate; three confirmed can activate; five is the absolute cap; cancellation below three flags/reverts group state; duplicate retries return one registration; siblings remain valid.
-- Waitlist: no capacity consumed while waiting; deliberate offer holds one seat; only one candidate receives that last seat; decline/expiry releases it; stale confirmation fails safely.
-- Security: anonymous and ordinary authenticated users cannot read private rows, grant roles or use admin actions. Test direct database/API calls, tampered inputs, signing replay, rate limits and recovery/logout behavior.
-- Dates: Vilnius winter/summer offsets, nonexistent/ambiguous DST times, recurrence exceptions, past dates, overlapping group and individual lessons.
-- Browser: desktop and mobile, keyboard labels/errors, real capacity refresh, full-group waitlist, individual fallback disclosure, network failure and owner workflows. Only synthetic test students in the isolated test backend.
-- Regression: all existing routes, portrait/favicon/design, five retained prices, exactly one header registration action per menu, no public Excel mentions, Lithuanian UI including error pages; `/admin` excluded from sitemap/indexing.
-- Build: existing Vitest tests plus new business-rule tests, platform typecheck, and a separate external Node-target production build. Verify produced `.output/server/index.mjs`, server calls, direct-route refreshes, auth recovery and private cache headers locally—without deployment.
+- Independent concurrent database clients: six simultaneous distinct submissions yield exactly five reservations and one full/waitlist outcome, never six. Repeat races for last-seat offers, confirmation/cancellation/expiry and overlapping schedule creation.
+- Rules: below three cannot activate; three confirmed can; absolute maximum five; cancellation below three flags/reverts status; duplicate retries create one record; siblings remain valid.
+- Waitlist: no seat consumed while waiting; deliberate offer holds one; decline/expiry releases it; stale confirmation fails.
+- Auth/security: anonymous and non-owner accounts cannot read private rows, assign roles or invoke admin writes. Test direct API/DB bypass, bad signatures/replays, invalid input, rate limits, recovery/logout.
+- Dates: Vilnius winter/summer offsets, ambiguous/nonexistent DST times, recurrence exceptions, past dates and group/individual conflicts.
+- Browser: desktop/mobile, keyboard labels/errors, fresh counts, full groups, individual fallback, network failure and owner workflows. Only synthetic students in isolated tests.
+- Regression: current pages/design/portrait/favicon and five prices; one highlighted registration action per menu; no public Excel mentions; Lithuanian errors; `/admin` excluded from sitemap/indexing.
+- Existing Vitest tests plus business-rule tests; platform typecheck; separate external Node production build. Verify `.output/server/index.mjs`, server calls, route refreshes, recovery and private cache headers locally—no deployment.
 
-## Owner's manual steps and later release gate
+## Owner's manual steps and later release
 
-1. Supply hPanel settings/latest deployment screenshots and confirm production repository/branch; never share passwords or keys in chat.
-2. Resolve contact email, booking unit, Calendly retention and owner-profile need. Supply actual schedules/end times, retention policy and offer expiry when configuring groups.
-3. Separately approve test Cloud enablement/region and displayed costs; enter required credentials through secret settings, not GitHub source. Create the owner account and trusted role with guided steps.
-4. Approve tested content and behavior. Production release remains a separate future decision.
+1. Supply hPanel deployment settings/latest successful deployment screenshots; confirm repository and watched branch. Never send passwords/keys in chat.
+2. Resolve email, booking unit, Calendly retention and profile need. Supply real schedule/end times, offer expiry and privacy retention when configuring groups.
+3. Separately approve test Cloud region/costs. Enter configuration through secret settings, not GitHub. Follow guided owner-account/role setup.
+4. Approve tested content and behavior. Production release requires another explicit approval.
 
-For that later release, Hostinger's documented Nitro settings are Node.js runtime, build script `build`, output `.output`, entry `server/index.mjs`; pin/verify `node-server` externally while preserving Lovable preview behavior. hPanel may detect the preset automatically, but verify the generated artifact against this installed Nitro beta. Configure server secrets and approved auth return URLs for mathspace.lt, review auto-deploy controls, then deploy only on explicit authorization. No DNS change is expected or authorized.
+For a later authorized release, Hostinger documents Node runtime, build script `build`, output `.output`, entry `server/index.mjs`. Verify/pin `node-server` externally while preserving Lovable preview. hPanel may detect it automatically; check artifacts against this installed Nitro beta. Configure server secrets and approved auth return URLs for mathspace.lt, review auto-deploy controls, then deploy only with permission. No DNS change is expected or authorized.

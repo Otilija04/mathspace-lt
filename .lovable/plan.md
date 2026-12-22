@@ -2,7 +2,7 @@
 
 ## Scope and permissions
 
-Extend the existing website. Preserve its design, portrait, logo, individual lessons and non-Excel individual prices. All visitor/owner UI, errors and emails will be Lithuanian. No online payments.
+Extend existing site; preserve design, images and individual prices except Excel. Lithuanian UI/errors/emails; no online payments.
 
 Plan only: no deployment, DNS changes, provisioning, paid services or real students. Implementation approval does not authorize release or spending. Database enablement requires separate explicit approval and an isolated test backend.
 
@@ -13,7 +13,7 @@ Plan only: no deployment, DNS changes, provisioning, paid services or real stude
 - `/kontaktai` validates inquiries; empty `formEndpoint` means email-draft fallback, not automatic delivery.
 - Email discrepancy: code says `info@mathspace.lt`; approved memory says `mathspacelt@gmail.com`. Confirm before changing.
 - No connected backend in project facts or inspected code, and no admin. An independently configured Hostinger database cannot be ruled out.
-- `Otilija04/mathspace-lt` is owner-reported. No connected GitHub/Hostinger access: commit, watched branch, hPanel settings and external DB status need screenshots without secrets.
+- `Otilija04/mathspace-lt` is owner-reported. Commit, branch, hPanel and external DB need screenshots; no connected access.
 
 ## Recommended backend and external hosting
 

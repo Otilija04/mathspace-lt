@@ -39,7 +39,7 @@ Static-only hosting cannot run TanStack server functions: it needs a separate pr
 - Before enablement review smallest instance estimate, storage/connection limits and spending controls; account-specific euro cost/quotas are not verified.
 - No paid email/SMS/payments; owner contacts students manually. Automatic email needs separate approval.
 
-Sources: [Cloud](https://docs.lovable.dev/features/cloud), [self-hosting](https://docs.lovable.dev/tips-tricks/deployment-hosting-ownership), [Hostinger Nitro](https://docs.hostinger.com/node.js/overview-1/nitro), [build settings](https://docs.hostinger.com/node.js/build-settings), [Git deployments](https://docs.hostinger.com/node.js/git-deployments).
+Sources: [Lovable Cloud](https://docs.lovable.dev/features/cloud), [Hostinger Nitro](https://docs.hostinger.com/node.js/overview-1/nitro).
 
 ## Build order
 
@@ -78,7 +78,7 @@ Exclusive database write functions must:
 
 ### 4. Registration and privacy
 
-`/registracija` offers „Individuali pamoka“ / „Grupinė pamoka“. Preserve individual inquiry; retain Calendly only as a separate individual option if owner confirms. Existing email-draft fallback must clearly disclose that the visitor sends it themselves.
+`/registracija`: „Individuali pamoka“ / „Grupinė pamoka“. Preserve individual inquiry and disclose email-draft fallback. Keep Calendly separately only if confirmed.
 
 Show published dates/timezone/price/fresh capacity. Refresh on load, visible-page polling and submission; transaction decides seats. Failure says „Nepavyko patikrinti vietų“. No schedule means no sample slots.
 

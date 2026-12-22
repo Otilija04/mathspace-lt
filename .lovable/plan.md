@@ -1,4 +1,4 @@
-# MathSpace LT implementation plan
+# MathSpace LT plan
 
 ## Scope and permissions
 

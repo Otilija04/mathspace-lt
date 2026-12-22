@@ -7,7 +7,7 @@ import { site } from "@/config/site";
 export const Route = createFileRoute("/kontaktai")({
   head: () => seo(
     "Matematikos korepetitorės kontaktai ir registracija",
-    "Susisiekite su MathSpace LT dėl individualių matematikos, fizikos, statistikos ar Excel pamokų internetu. Pateikite užklausą arba rašykite el. paštu."
+    "Susisiekite su MathSpace LT dėl individualių matematikos, fizikos, statistikos pamokų internetu. Pateikite užklausą arba rašykite el. paštu."
   ),
   component: Page,
 });
@@ -26,7 +26,6 @@ const subjects = [
   "Tiesinė algebra",
   "Matematinė analizė",
   "Statistika",
-  "Excel",
   "Statistinės analizės konsultacija",
   "Kita",
 ];

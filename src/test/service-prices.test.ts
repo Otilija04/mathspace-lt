@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { formatPrice, site } from "@/config/site";
+import { groupDefaults, site } from "@/config/site";
 import { pricedServices } from "@/components/site/data";
 
 describe("Confirmed service prices", () => {
@@ -14,8 +14,8 @@ describe("Confirmed service prices", () => {
     expect(pricedServices.find((service) => service.key === key)?.price).toBe(`${min}–${max} €/val.`);
   });
 
-  it("prices the complete three-hour Excel course at 69 euros", () => {
-    expect(site.prices.excel).toEqual({ hours: 3, total: 69 });
-    expect(formatPrice(site.prices.excel)).toBe("3 val. kursas – 69 €");
+  it("sets the group lesson price and capacity", () => {
+    expect(groupDefaults).toEqual({ price: 14, min: 3, max: 5 });
+    expect(pricedServices).toHaveLength(5);
   });
 });

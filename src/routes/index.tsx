@@ -1,6 +1,7 @@
 
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CtaBand, Layout, seo } from "@/components/site/Layout";
+import { GroupOffers } from "@/components/site/GroupOffers";
 import { pricedServices } from "@/components/site/data";
 
 const websiteSchema = {
@@ -15,13 +16,12 @@ export const Route = createFileRoute("/")({
   head: () => {
     const head = seo(
       "Matematikos korepetitorius internetu – mokiniams ir studentams",
-      "Individualios matematikos, fizikos, statistikos ir Excel pamokos internetu visoje Lietuvoje. Interaktyvus mokymasis, žaidybinės užduotys, pasiruošimas PUPP, VBE ir universitetiniams atsiskaitymams."
+      "Individualios matematikos, fizikos, statistikos pamokos internetu visoje Lietuvoje. Interaktyvus mokymasis, žaidybinės užduotys, pasiruošimas PUPP, VBE ir universitetiniams atsiskaitymams."
     );
 
     return {
       ...head,
       scripts: [
-        ...(head.scripts ?? []),
         {
           type: "application/ld+json",
           children: JSON.stringify(websiteSchema),
@@ -50,9 +50,8 @@ function Home() {
             </h1>
 
             <p className="mt-6 max-w-xl text-lg text-muted-foreground">
-              Individualios matematikos, fizikos, statistikos ir Excel
-              pamokos internetu. Nuo PUPP ir VBE iki tiesinės algebros,
-              regresijos ir suvestinių lentelių.
+              Individualios matematikos, fizikos ir statistikos pamokos internetu.
+              PUPP bei 11 ir 12 klasių VBE pasiruošimas mažose 3–5 mokinių grupėse.
             </p>
 
             <p className="mt-4 max-w-xl text-base text-muted-foreground">
@@ -69,10 +68,10 @@ function Home() {
 
             <div className="mt-9 flex flex-wrap gap-3">
               <Link
-                to="/kontaktai"
+                to="/registracija"
                 className="rounded-full bg-primary px-7 py-3.5 font-semibold text-primary-foreground hover:opacity-90"
               >
-                Siųsti užklausą
+                Registracija
               </Link>
 
               <Link
@@ -105,7 +104,7 @@ function Home() {
             </p>
 
             <p className="mt-4 text-xl font-sans text-muted-foreground">
-              =XLOOKUP(A2; Kodai; Kainos)
+              a² + b² = c²
             </p>
           </div>
         </div>
@@ -121,14 +120,14 @@ function Home() {
           id="paslaugos"
           className="mt-3 text-4xl text-primary"
         >
-          Šešios kryptys, vienas požiūris
+          Penkios kryptys, vienas požiūris
         </h2>
 
         <p className="mt-4 max-w-3xl text-muted-foreground">
           Individualios pamokos mokiniams, studentams ir
           suaugusiesiems. Padedu pasiruošti kontroliniams
           darbams, PUPP, VBE, universitetiniams atsiskaitymams
-          bei įgyti praktinių duomenų analizės ir Excel įgūdžių.
+          bei įgyti praktinių duomenų analizės įgūdžių.
         </p>
 
         <div className="mt-10 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -163,6 +162,8 @@ function Home() {
           Išsamios programos čia →
         </Link>
       </section>
+
+      <GroupOffers />
 
       <section className="bg-primary text-primary-foreground">
         <div className="mx-auto grid max-w-6xl gap-10 px-5 py-20 md:grid-cols-3">

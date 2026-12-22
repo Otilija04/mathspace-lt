@@ -5,7 +5,7 @@ import { curriculum } from "@/components/site/data";
 export const Route = createFileRoute("/programa")({
   head: () => seo(
     "Pasiruošimas matematikos VBE, PUPP ir aukštoji matematika",
-    "Pasiruošimas matematikos VBE ir PUPP internetu. Mokyklinės matematikos, fizikos, tiesinės algebros, matematinės analizės, statistikos ir Excel mokymo programos."
+    "Pasiruošimas matematikos VBE ir PUPP internetu. Mokyklinės matematikos, fizikos, tiesinės algebros, matematinės analizės, statistikos mokymo programos."
   ),
   component: Page,
 });

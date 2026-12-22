@@ -106,20 +106,20 @@ Server/DB validate IDs/states/lengths/dates/prices. Persistent rate/payload limi
 
 ## Tests and acceptance
 
-- Independent concurrent database clients: six simultaneous distinct submissions yield exactly five reservations and one full/waitlist outcome, never six. Repeat races for last-seat offers, confirmation/cancellation/expiry and overlapping schedule creation.
-- Rules: below three cannot activate; three confirmed can; absolute maximum five; cancellation below three flags/reverts status; duplicate retries create one record; siblings remain valid.
-- Waitlist: no seat consumed while waiting; deliberate offer holds one; decline/expiry releases it; stale confirmation fails.
-- Auth/security: anonymous and non-owner accounts cannot read private rows, assign roles or invoke admin writes. Test direct API/DB bypass, bad signatures/replays, invalid input, rate limits, recovery/logout.
-- Dates: Vilnius winter/summer offsets, ambiguous/nonexistent DST times, recurrence exceptions, past dates and group/individual conflicts.
-- Browser: desktop/mobile, keyboard labels/errors, fresh counts, full groups, individual fallback, network failure and owner workflows. Only synthetic students in isolated tests.
-- Regression: current pages/design/portrait/favicon and five prices; one highlighted registration action per menu; no public Excel mentions; Lithuanian errors; `/admin` excluded from sitemap/indexing.
-- Existing Vitest tests plus business-rule tests; platform typecheck; separate external Node production build. Verify `.output/server/index.mjs`, server calls, route refreshes, recovery and private cache headers locally—no deployment.
+- Concurrent independent DB clients: six submissions yield five reservations and one full/waitlist result, never six. Race last-seat offers, confirmation/cancellation/expiry and overlapping schedules.
+- Below three cannot activate; three confirmed can; cap five; cancellations revert eligibility. Duplicate retries create one record; siblings remain valid.
+- Waiting entries hold no seat; deliberate offers hold one; decline/expiry releases it; stale confirmation fails.
+- Anonymous/non-owner accounts cannot read private rows, assign roles or invoke admin writes. Test direct API bypass, bad signatures/replays, invalid inputs, spam limits, recovery/logout.
+- Vilnius DST boundaries, recurrence exceptions, past dates and group/individual conflicts.
+- Desktop/mobile/keyboard forms, capacity refresh, full groups, individual fallback, network failures and owner workflows. Synthetic students only.
+- Preserve existing design/pages/portrait/favicon/five prices; one highlighted registration per menu; no public Excel; Lithuanian errors; exclude `/admin` from sitemap/indexing.
+- Existing Vitest plus business-rule tests, platform typecheck and external Node production build. Verify server artifact/calls, deep-link refresh, recovery and private cache headers locally; no deployment.
 
 ## Owner's manual steps and later release
 
-1. Supply hPanel deployment settings/latest successful deployment screenshots; confirm repository and watched branch. Never send passwords/keys in chat.
-2. Resolve email, booking unit, Calendly retention and profile need. Supply real schedule/end times, offer expiry and privacy retention when configuring groups.
-3. Separately approve test Cloud region/costs. Enter configuration through secret settings, not GitHub. Follow guided owner-account/role setup.
-4. Approve tested content and behavior. Production release requires another explicit approval.
+1. Supply hPanel settings/latest deployment screenshots and repository/branch; no secrets in chat.
+2. Confirm email, cohort vs single-date booking, Calendly retention and profile need; provide schedules/end times, offer expiry and retention.
+3. Separately approve test Cloud/region/costs; use secret settings, not GitHub; follow guided owner account/role setup.
+4. Approve tested behavior; production release needs separate permission.
 
 Later release only: Hostinger Node, build script `build`, output `.output`, entry `server/index.mjs`. Verify/pin external `node-server` without changing preview. Check installed Nitro-beta artifact; configure secrets/auth return URLs and auto-deploy controls. No DNS changes.

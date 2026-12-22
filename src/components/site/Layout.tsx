@@ -25,11 +25,10 @@ export function Layout({ children }: { children: ReactNode }) {
           </Link>
           <nav aria-label="Pagrindinė navigacija" className="hidden lg:flex items-center gap-7 text-sm font-medium">
             {nav.map((n) => (
-              <Link key={n.to} to={n.to} className="text-muted-foreground hover:text-primary" activeProps={{ className: "text-primary underline underline-offset-8 decoration-accent decoration-2" }}>
+              <Link key={n.to} to={n.to} className={n.to === "/registracija" ? "rounded-full bg-primary px-5 py-2.5 text-primary-foreground hover:opacity-90" : "text-muted-foreground hover:text-primary"} activeProps={n.to === "/registracija" ? {} : { className: "text-primary underline underline-offset-8 decoration-accent decoration-2" }}>
                 {n.label}
               </Link>
             ))}
-            <Link to="/kontaktai" className="rounded-full bg-primary px-5 py-2.5 text-primary-foreground hover:opacity-90">Teirautis</Link>
           </nav>
           <button className="lg:hidden rounded-md border border-border px-3 py-2 text-sm" aria-expanded={open} aria-controls="mobile-nav" onClick={() => setOpen(!open)}>
             {open ? "Uždaryti" : "Meniu"}
@@ -38,7 +37,7 @@ export function Layout({ children }: { children: ReactNode }) {
         {open && (
           <nav id="mobile-nav" aria-label="Mobili navigacija" className="lg:hidden border-t border-border px-5 py-4 flex flex-col gap-3">
             {[...nav, { to: "/kontaktai", label: "Kontaktai" } as const].map((n) => (
-              <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className="py-1 font-medium">{n.label}</Link>
+              <Link key={n.to} to={n.to} onClick={() => setOpen(false)} className={n.to === "/registracija" ? "rounded-full bg-primary px-5 py-2.5 text-primary-foreground font-semibold" : "py-1 font-medium"}>{n.label}</Link>
             ))}
           </nav>
         )}
@@ -48,7 +47,7 @@ export function Layout({ children }: { children: ReactNode }) {
         <div className="mx-auto grid max-w-6xl gap-8 px-5 py-12 md:grid-cols-3">
           <div>
             <p className="font-serif text-2xl">MathSpace LT</p>
-            <p className="mt-2 text-sm opacity-80">Nuotolinės matematikos, fizikos, statistikos ir Excel pamokos.</p>
+            <p className="mt-2 text-sm opacity-80">Nuotolinės matematikos, fizikos, statistikos pamokos.</p>
           </div>
           <div className="text-sm space-y-2">
             {nav.map((n) => <Link key={n.to} to={n.to} className="block opacity-80 hover:opacity-100">{n.label}</Link>)}
@@ -93,7 +92,7 @@ export function CtaBand() {
 
 export function seo(title: string, description: string) {
   const t = `${title} | MathSpace LT`;
-  const image = "https://mathspace.lt/og-image.png";
+  const image = "https://mathspace.lt/group-og.png";
 
   return {
     meta: [

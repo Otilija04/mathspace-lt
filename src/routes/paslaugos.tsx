@@ -1,11 +1,12 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CtaBand, Layout, PageHeader, seo } from "@/components/site/Layout";
+import { GroupOffers } from "@/components/site/GroupOffers";
 import { pricedServices } from "@/components/site/data";
 
 export const Route = createFileRoute("/paslaugos")({
   head: () => seo(
-    "Matematikos, fizikos, statistikos ir Excel pamokos internetu",
-    "Individualios matematikos ir fizikos pamokos 5–12 klasių mokiniams. Aukštoji matematika, statistikos konsultacijos ir Excel mokymai studentams bei suaugusiesiems."
+    "Matematikos, fizikos, statistikos pamokos internetu",
+    "Individualios matematikos ir fizikos pamokos 5–12 klasių mokiniams. Aukštoji matematika, statistikos konsultacijos studentams bei suaugusiesiems."
   ),
   component: Page,
 });
@@ -15,7 +16,7 @@ function Page() {
     <Layout>
       <PageHeader
         eyebrow="Paslaugos"
-        title="Individualios pamokos internetu"
+        title="Individualios ir grupinės pamokos internetu"
         intro="Kiekviena pamoka pritaikoma jūsų lygiui, tempui ir tikslui."
       />
 
@@ -44,6 +45,7 @@ function Page() {
         </p>
       </section>
 
+      <GroupOffers />
       <CtaBand />
     </Layout>
   );

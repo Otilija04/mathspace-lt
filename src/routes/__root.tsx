@@ -79,7 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "MathSpace LT — matematikos pamokos internetu" },
-      { name: "description", content: "Nuotolinės matematikos, fizikos, statistikos ir Excel pamokos." },
+      { name: "description", content: "Nuotolinės matematikos, fizikos, statistikos pamokos." },
     ],
     links: [
       {

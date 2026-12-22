@@ -4,7 +4,7 @@ import { CtaBand, Layout, PageHeader, seo } from "@/components/site/Layout";
 export const Route = createFileRoute("/pamokos")({
   head: () => seo(
     "Kaip vyksta individualios matematikos pamokos internetu",
-    "Sužinokite, kaip vyksta individualios matematikos, statistikos ir Excel pamokos internetu. Registracija, pirmoji pamoka, mokymosi planas ir užduotys."
+    "Sužinokite, kaip vyksta individualios matematikos, statistikos pamokos internetu. Registracija, pirmoji pamoka, mokymosi planas ir užduotys."
   ),
   component: Page,
 });
@@ -43,7 +43,6 @@ function Page() {
               <li>— Kompiuterio ar planšetės ir stabilaus interneto</li>
               <li>— Ausinių su mikrofonu (pageidautina)</li>
               <li>— Užduočių ar konspektų, su kuriais dirbate</li>
-              <li>— Excel pamokoms — įdiegtos Excel programos</li>
             </ul>
           </div>
 

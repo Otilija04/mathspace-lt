@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { Layout, PageHeader, seo } from "@/components/site/Layout";
 import { groupDefaults, groupOffers, site } from "@/config/site";
 import { groupRequest } from "@/lib/group-client";
@@ -12,7 +12,20 @@ export const Route=createFileRoute("/registracija")({
 const field="mt-1 w-full rounded-lg border border-input bg-card p-3";
 function Page(){
  const [groups,setGroups]=useState<Group[]>([]),[loading,setLoading]=useState(true),[error,setError]=useState(""),[enabled,setEnabled]=useState(false);
- const [selected,setSelected]=useState<Group|null>(null),[busy,setBusy]=useState(false),[result,setResult]=useState("");
+ const [selected,setSelected]=useState<Group|null>(null),[busy,setBusy]=useState(false),[result,setResult]=useState(""),[scrollRequest,setScrollRequest]=useState(0);
+ const formRef=useRef<HTMLFormElement>(null);
+ const formHeadingRef=useRef<HTMLHeadingElement>(null);
+ useEffect(()=>{
+  if(!selected||scrollRequest===0)return;
+  const form=formRef.current;
+  if(!form)return;
+  const header=document.querySelector<HTMLElement>("header");
+  const headerHeight=header?.getBoundingClientRect().height??0;
+  const top=form.getBoundingClientRect().top+window.scrollY-headerHeight-16;
+  formHeadingRef.current?.focus({preventScroll:true});
+  window.scrollTo({top:Math.max(0,top),behavior:window.matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+ },[selected,scrollRequest]);
+ const selectGroup=(group:Group)=>{setSelected(group);setResult("");setScrollRequest(request=>request+1);};
  const refresh=async()=>{try{const data=await groupRequest<{groups:Group[];registrationOpen:boolean}>("groups");setGroups(data.groups);setEnabled(data.registrationOpen);setError("");}catch(e){setError((e as Error).message);setEnabled(false);}finally{setLoading(false);}};
  useEffect(()=>{void refresh();const timer=setInterval(()=>void refresh(),20000);return()=>clearInterval(timer);},[]);
  async function submit(e:FormEvent<HTMLFormElement>){
@@ -38,13 +51,13 @@ function Page(){
       <p className="font-semibold">{scheduleLabel(g)}</p><p className="mt-1 text-sm">{g.first_date} – {g.last_date}</p>
       <p className="mt-2 text-2xl text-primary">{g.price} € <span className="text-sm">/ pamoka</span></p>
       <p className="mt-2 text-sm">{g.confirmed!>=groupDefaults.min?"Grupė suformuota":"Grupė formuojama"} · {g.remaining===0?"Vietų nėra":`Liko ${g.remaining} iš 5 vietų`}</p>
-      <button disabled={!enabled||busy} onClick={()=>{setSelected(g);setResult("");}} className="mt-3 w-full rounded-full bg-primary px-4 py-3 font-semibold text-primary-foreground disabled:opacity-50">{g.remaining===0?"Į laukiančiųjų sąrašą":"Registruotis"}</button>
+      <button disabled={!enabled||busy} onClick={()=>selectGroup(g)} className="mt-3 w-full rounded-full bg-primary px-4 py-3 font-semibold text-primary-foreground disabled:opacity-50">{g.remaining===0?"Į laukiančiųjų sąrašą":"Registruotis"}</button>
      </div>)}
      {!groups.some(g=>g.kind===offer.id)&&<div className="mt-5"><p className="font-serif text-2xl text-primary">14 € / pamoka</p><p className="mt-2 text-sm text-muted-foreground">{loading||error?"Vietų informacija nepasiekiama.":"Grupės laikas dar nepaskelbtas."}</p><Link to="/kontaktai" className="mt-3 inline-block underline text-primary">Teirautis dėl grupės</Link></div>}
     </article>)}
    </div>
-   {selected&&<form key={selected.id} onSubmit={submit} className="mt-8 mx-auto max-w-2xl rounded-2xl border border-border bg-card p-6 space-y-4">
-    <h3 className="text-2xl text-primary">{selected.remaining===0?"Laukiančiųjų sąrašas":"Registracija į grupę"}</h3>
+   {selected&&<form key={selected.id} ref={formRef} onSubmit={submit} className="mt-8 mx-auto max-w-2xl rounded-2xl border border-border bg-card p-6 space-y-4">
+    <h3 ref={formHeadingRef} tabIndex={-1} className="text-2xl text-primary">{selected.remaining===0?"Laukiančiųjų sąrašas":"Registracija į grupę"}</h3>
     <p>{groupOffers.find(o=>o.id===selected.kind)?.grade} · {scheduleLabel(selected)}</p>
     <label className="block font-medium">Mokinio vardas<input name="student" required maxLength={100} className={field}/></label>
     <label className="block font-medium">Kontaktinis el. paštas (nepilnamečiui – tėvų / globėjo)<input name="email" type="email" required maxLength={254} className={field}/></label>
